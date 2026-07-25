@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Power | Math For Kids</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <!-- Sky background with sun + drifting clouds + floating math -->
+    <div class="sky-background" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="cloud cloud-c"></div>
+        <div class="cloud cloud-d"></div>
+        <div class="cloud cloud-e"></div>
+        <div class="cloud cloud-f"></div>
+
+        <!-- NEW: Floating Math Symbols -->
+        <div class="math-symbol symbol-1">+</div>
+        <div class="math-symbol symbol-2">2</div>
+        <div class="math-symbol symbol-3">=</div>
+        <div class="math-symbol symbol-4">5</div>
+        <div class="math-symbol symbol-5">−</div>
+        <div class="math-symbol symbol-6">×</div>
+    </div>
+
+    <div class="container">
+    <div class="card">
+
+        <h2>⚡ Number Power ⚡</h2>
+        <h4>Unlock Your Math Powers!</h4>
+
+        <div class="equation-holder">
+            <h3 id="num1">5</h3>
+            <h3 id="operation">+</h3>
+            <h3 id="num2">5</h3>
+            <h3>=</h3>
+            <input type="text" id="answer_input">
+        </div>
+
+        <p class="feedback-message" id="feedbackMessage"></p>
+
+        <div class="choices-container-top">
+
+            <button class="choice1" id="optionA">5</button>
+            <button class="choice2" id="optionB">8</button>
+
+        </div>
+
+        <div class="choices-container-bottom">
+            <button class="choice3"  id="optionC">12</button>
+            <button class="choice4"  id="optionD">10</button>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="generateBtn" id="generateBtn">⚙️Generate</button>
+            <button class="hintBtn" id="hintBtn">💡 Hint</button>
+            <button class="checkBtn" id="checkBtn">✔️Check</button>
+        </div>
+        
+
+        <div class="game-info">
+            <span id="score">⭐ Score: 0</span>
+            <span id="lives">❤️ Lives: 3</span>
+            <span id="timer">⏱️ Time: 60</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- Setup modal: shown before the game starts, asks for operation + time -->
+<div class="modal-overlay show" id="setupModalOverlay">
+    <div class="modal-card" id="setupModalCard">
+        <div class="modal-emoji">🎮</div>
+        <h3 class="modal-title">Let's Play!</h3>
+        <p class="modal-message">Pick an operation and a time limit</p>
+
+        <div class="setup-section">
+            <p class="setup-label">Your Name</p>
+            <input type="text" class="name-input" id="playerNameInput" placeholder="Enter your name" maxlength="20">
+        </div>
+
+        <div class="setup-section">
+            <p class="setup-label">Operation</p>
+            <div class="setup-options" id="operatorOptions">
+                <button class="setup-btn" data-value="+">Addition (+)</button>
+                <button class="setup-btn" data-value="-">Subtraction (−)</button>
+                <button class="setup-btn" data-value="*">Multiplication (×)</button>
+                <button class="setup-btn" data-value="/">Division (÷)</button>
+                <button class="setup-btn" data-value="random">Random</button>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <p class="setup-label">Difficulty</p>
+            <div class="setup-options" id="difficultyOptions">
+                <button class="setup-btn" data-value="easy">Easy (0–5)</button>
+                <button class="setup-btn" data-value="medium">Medium (0–10)</button>
+                <button class="setup-btn" data-value="hard">Hard (0–20)</button>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <p class="setup-label">Time</p>
+            <div class="setup-options" id="timeOptions">
+                <button class="setup-btn" data-value="30">30 sec</button>
+                <button class="setup-btn" data-value="60">60 sec</button>
+                <button class="setup-btn" data-value="120">120 sec</button>
+            </div>
+        </div>
+
+        <button class="modal-btn" id="startGameBtn" disabled>Start Game</button>
+    </div>
+</div>
+
+<!-- Feedback modal: shown after Check, on top of everything else -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+        <div class="modal-emoji" id="modalEmoji">🎉</div>
+        <h3 class="modal-title" id="modalTitle">Correct!</h3>
+        <p class="modal-message" id="modalMessage">Great job, keep it up!</p>
+        <button class="modal-btn" id="modalContinueBtn">Continue</button>
+        <button class="modal-btn secondary-btn" id="viewLeaderboardBtn">🏆 View Leaderboard</button>
+    </div>
+</div>
+
+<!-- Custom Confirmation Modal for Clearing History -->
+<div class="modal-overlay" id="confirmClearModalOverlay">
+    <div class="modal-card">
+        <div class="modal-emoji">⚠️</div>
+        <h3 class="modal-title">Are you sure?</h3>
+        <p class="modal-message">Do you really want to clear your history? This cannot be undone!</p>
+        
+        <div class="confirm-buttons">
+            <button class="modal-btn danger-btn" id="confirmYesBtn">Yes, Clear</button>
+            <button class="modal-btn cancel-btn" id="confirmNoBtn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- Leaderboard / progress report modal -->
+<div class="modal-overlay" id="leaderboardModalOverlay">
+    <div class="modal-card" id="leaderboardModalCard">
+        <div class="modal-emoji">🏆</div>
+        <h3 class="modal-title">Leaderboard</h3>
+        <p class="modal-message">Your best rounds so far</p>
+
+        <!-- NEW: Leaderboard Filter Dropdowns -->
+       <div class="leaderboard-filters">
+    <select id="filterDifficulty">
+        <option value="all">All Difficulties</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+    
+    <select id="filterTime">
+        <option value="all">All Times</option>
+        <option value="30">30 sec</option>
+        <option value="60">60 sec</option>
+        <option value="120">120 sec</option>
+    </select>
+
+    <!-- NEW: Operator Filter -->
+    <select id="filterOperator">
+        <option value="all">All Operations</option>
+        <option value="Addition">Addition (+)</option>
+        <option value="Subtraction">Subtraction (−)</option>
+        <option value="Multiplication">Multiplication (×)</option>
+        <option value="Division">Division (÷)</option>
+        <option value="Random">Random</option>
+    </select>
+</div>
+
+        <div class="leaderboard-list" id="leaderboardList">
+            <!-- filled in by script.js -->
+        </div>
+
+        <button class="modal-btn" id="clearLeaderboardBtn">Clear History</button>
+        <button class="modal-btn" id="closeLeaderboardBtn" style = "background-color: rgb(236, 91, 91)">Close</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

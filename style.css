@@ -1,0 +1,837 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap');
+
+*{
+    box-sizing: border-box;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.equation-holder{
+    width: 100%;
+    max-width: 400px;
+    height: 90px;
+
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+    border: 2px solid black;
+    border-radius: 20px;
+
+    padding: 0 10px;
+}
+
+.equation-holder h3 {
+    font-family:"Comic Relief", system-ui;
+    color:white;
+    font-size:50px;
+    margin: 0;
+
+    text-shadow:
+        -2px -2px black,
+         2px -2px black,
+        -2px  2px black,
+         2px  2px black;
+}
+
+.equation-holder input {
+    height: 70px;
+    width: 70px;
+    border: solid 2px;
+    font-size: 50px;
+    text-align: center;
+    font-family: "Comic Relief", system-ui;
+    
+}
+/* ===========================
+   TOP CHOICE BUTTONS
+=========================== */
+
+.choices-container-top{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+.choices-container-top button,
+.choices-container-bottom button {
+    flex: 1;
+    min-width: 0;
+    height: 70px;
+    border-radius: 20px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    
+    /* NEW: Smooth animation and pointer cursor */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+/* NEW: Hover effect to light up and pop out */
+.choices-container-top button:hover,
+.choices-container-bottom button:hover {
+    filter: brightness(1.2); /* Makes the button 20% brighter */
+    transform: translateY(-4px) scale(1.03); /* Moves it up slightly and makes it slightly larger */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Adds a soft drop shadow */
+}
+
+/* NEW: Active effect for a satisfying click */
+.choices-container-top button:active,
+.choices-container-bottom button:active {
+    filter: brightness(0.9); /* Darkens slightly on press */
+    transform: translateY(2px) scale(0.97); /* Pushes the button down */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shrinks the shadow */
+}
+
+
+/* ===========================
+   BOTTOM CHOICE BUTTONS
+=========================== */
+
+.choices-container-bottom{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 15px;
+}
+
+:root{
+    --sky-top: #6EC6FF;
+    --sky-mid: #8FD3FE;
+    --sky-bottom: #E8F8FF;
+}
+
+body {
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+    background-attachment: fixed;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.sky-background{
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.sun{
+    position: absolute;
+    top: -60px;
+    right: 8%;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #FFF6D6, #FFDE7A 70%);
+    box-shadow: 0 0 70px 20px rgba(255, 222, 122, 0.55);
+    opacity: 0.9;
+}
+
+/* Puffy CSS clouds built from a pill + two bumps */
+.cloud{
+    position: absolute;
+    width: 100px;
+    height: 34px;
+    background: #ffffff;
+    border-radius: 40px;
+    opacity: 0.85;
+    animation: cloud-drift linear infinite;
+}
+
+.cloud::before,
+.cloud::after{
+    content: "";
+    position: absolute;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+.cloud::before{
+    width: 54px;
+    height: 54px;
+    top: -26px;
+    left: 12px;
+}
+
+.cloud::after{
+    width: 40px;
+    height: 40px;
+    top: -18px;
+    right: 14px;
+}
+
+.cloud-a{ top: 6%;  left: -20%; --s: 1.3;  animation-duration: 65s; }
+.cloud-b{ top: 16%; left: -30%; --s: 0.8;  animation-duration: 50s; animation-delay: -12s; opacity: 0.7; }
+.cloud-c{ top: 32%; left: -25%; --s: 1.6;  animation-duration: 80s; animation-delay: -30s; }
+.cloud-d{ top: 55%; left: -20%; --s: 0.9;  animation-duration: 58s; animation-delay: -8s;  opacity: 0.65; }
+.cloud-e{ top: 70%; left: -35%; --s: 1.15; animation-duration: 72s; animation-delay: -45s; }
+.cloud-f{ top: 88%; left: -15%; --s: 0.7;  animation-duration: 46s; animation-delay: -20s; opacity: 0.6; }
+
+@keyframes cloud-drift{
+    from{ transform: translateX(0) scale(var(--s, 1)); }
+    to{ transform: translateX(140vw) scale(var(--s, 1)); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .cloud{
+        animation: none !important;
+    }
+}
+
+/* ===========================
+   FLOATING MATH SYMBOLS
+=========================== */
+.math-symbol {
+    position: absolute;
+    font-family: "Comic Relief", system-ui;
+    color: rgba(255, 255, 255, 0.4); /* Soft, semi-transparent white */
+    font-size: 60px; /* Base size, adjusted by --s variable */
+    font-weight: bold;
+    user-select: none; /* Prevents accidentally highlighting the text */
+    
+    /* Reuses your existing cloud-drift animation! */
+    animation: cloud-drift linear infinite;
+}
+
+/* Stagger their starting positions, speeds, and sizes just like the clouds */
+.symbol-1 { top: 12%; left: -10%; --s: 0.9; animation-duration: 55s; }
+.symbol-2 { top: 28%; left: -20%; --s: 1.2; animation-duration: 68s; animation-delay: -15s; }
+.symbol-3 { top: 45%; left: -15%; --s: 0.7; animation-duration: 48s; animation-delay: -5s; }
+.symbol-4 { top: 62%; left: -25%; --s: 1.4; animation-duration: 75s; animation-delay: -25s; }
+.symbol-5 { top: 82%; left: -10%; --s: 1.1; animation-duration: 62s; animation-delay: -10s; }
+.symbol-6 { top: 20%; left: -30%; --s: 0.8; animation-duration: 50s; animation-delay: -35s; }
+
+@media (prefers-reduced-motion: reduce){
+    .math-symbol {
+        animation: none !important;
+    }
+}
+
+.card{
+    width: 100%;
+    max-width: 450px;
+    min-height: 560px;
+    background: mediumturquoise;
+    border: 2px solid black;
+    border-radius: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 25px;
+    gap: 10px;
+}
+
+.card h2{
+    font-family:"Comic Relief", system-ui;
+    color:white;
+    font-size:35px;
+    text-align: center;
+    margin: 0;
+
+    text-shadow:
+        -2px -2px black,
+         2px -2px black,
+        -2px  2px black,
+         2px  2px black;
+}
+
+.card h4{
+    font-family:"Comic Relief", system-ui;
+    color:white;
+    font-size:15px;
+    text-align: center;
+    margin: 0;
+
+    text-shadow:
+        -2px -2px black,
+         2px -2px black,
+        -2px  2px black,
+         2px  2px black;
+}
+.operator-select-holder{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Comic Relief", system-ui;
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+.operator-select-holder select{
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 2px solid black;
+    font-family: "Comic Relief", system-ui;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Splits the space into two equal columns */
+    gap: 15px;
+    width: 100%;
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    
+    height: 50px;
+    font-size: 16px;
+    font-size: 14px;
+}
+
+.generateBtn {
+    background-color: #579efa;
+     font-family: "Comic Relief", system-ui;
+}
+
+.generateBtn:hover{
+    background-color: #32609d;
+    transform: translateY(-2px);
+}
+
+.checkBtn {
+    background-color: #2dc94c;
+    grid-column: span 2; 
+    order: -1; /* NEW: Forces this button to the very first row */
+    height: 70px; 
+    font-size: 26px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px;
+    font-family: "Comic Relief", system-ui;
+}
+
+.checkBtn:hover {
+    background-color: #19702b;
+    transform: translateY(-2px);
+}
+
+.action-buttons button:active{
+    transform: scale(0.97);
+}
+
+.game-info{
+
+    width:85%;
+
+    display:flex;
+    flex-wrap: wrap;
+    justify-content:space-between;
+    gap: 8px;
+
+    font-size:25px;
+
+    font-family:"Comic Relief", system-ui;
+}
+
+#timer.low-time{
+    color: #E21B3C;
+    animation: timerPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes timerPulse{
+    from{ transform: scale(1); }
+    to{ transform: scale(1.12); }
+}
+
+/*individual buttons color styles*/
+.choice1 {
+   background-color: #E21B3C;
+}
+
+.choice2 {
+background-color: #1368CE;
+}
+
+.choice3 {
+    background-color: #D89E00;
+}
+
+.choice4 {
+background-color: #26890C
+}
+
+/* ===========================
+   FEEDBACK MODAL
+=========================== */
+
+.modal-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+
+    z-index: 100;
+}
+
+.modal-overlay.show{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-card{
+    width: 100%;
+    max-width: 320px;
+    background: mediumturquoise;
+    border: 3px solid black;
+    border-radius: 30px;
+    padding: 30px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    text-align: center;
+
+    transform: scale(0.7) translateY(20px);
+    transition: transform 0.25s cubic-bezier(.2, 1.6, .4, 1);
+}
+
+.modal-overlay.show .modal-card{
+    transform: scale(1) translateY(0);
+}
+
+.modal-card.wrong{
+    background: #ff8b8b;
+}
+
+.modal-card.game-over{
+    background: #b0b0b0;
+}
+
+.modal-emoji{
+    font-size: 55px;
+    line-height: 1;
+}
+
+.modal-title{
+    font-family: "Comic Relief", system-ui;
+    color: white;
+    font-size: 32px;
+    margin: 0;
+
+    text-shadow:
+        -2px -2px black,
+         2px -2px black,
+        -2px  2px black,
+         2px  2px black;
+}
+
+.modal-message{
+    font-family: "Comic Relief", system-ui;
+    color: white;
+    font-size: 16px;
+    margin: 0 0 10px;
+    text-shadow: 1px 1px black;
+}
+
+.modal-btn{
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 20px;
+    background-color: #2ECC71;
+    color: white;
+    font-family: "Comic Relief", system-ui;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-btn:hover{
+    background-color: #27AE60;
+    transform: translateY(-2px);
+}
+
+.modal-btn:active{
+    transform: scale(0.97);
+}
+
+.modal-btn:disabled{
+    background-color: #a5a5a5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===========================
+   INLINE FEEDBACK MESSAGE
+=========================== */
+
+.feedback-message{
+    min-height: 22px;
+    margin: 4px 0 0;
+    font-family: "Comic Relief", system-ui;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+.feedback-message.correct{
+    color: #2ECC71;
+    font-size:25px;
+    font-family: "Comic Relief", system-ui;
+}
+
+.feedback-message.wrong{
+    color: #E21B3C;
+    font-size:25px;
+    font-family: "Comic Relief", system-ui;
+}
+
+.feedback-message.hint{
+    color: #FFF176;
+    font-size: 25px;
+    font-family: "Comic Relief", system-ui;
+}
+
+/* ===========================
+   HINT BUTTON
+=========================== */
+
+.hintBtn{
+    background-color: tomato;
+    color: #333;
+    font-family: "Comic Relief", system-ui;
+    
+    
+}
+
+.hintBtn:hover{
+    background-color: rgb(166, 62, 44);
+    transform: translateY(-2px);
+}
+
+.hintBtn:disabled{
+    background-color: #cfcfcf;
+    color: #777;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===========================
+   LEADERBOARD BUTTON + MODAL
+=========================== */
+
+.modal-btn.secondary-btn{
+    background-color: #8E44AD;
+    margin-top: 4px;
+}
+
+.modal-btn.secondary-btn:hover{
+    background-color: #7D3C98;
+}
+
+.leaderboard-list{
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.leaderboard-row{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(255,255,255,0.85);
+    border: 2px solid black;
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-family: "Comic Relief", system-ui;
+    color: #333;
+    text-align: left;
+}
+
+.leaderboard-row-main{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.leaderboard-rank{
+    font-weight: bold;
+    min-width: 26px;
+}
+
+.leaderboard-name{
+    flex: 1;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.leaderboard-score{
+    font-weight: bold;
+    min-width: 50px;
+    text-align: right;
+}
+
+.leaderboard-details{
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.leaderboard-empty{
+    font-family: "Comic Relief", system-ui;
+    color: white;
+    text-shadow: 1px 1px black;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+/* ===========================
+   LEADERBOARD FILTERS
+=========================== */
+.leaderboard-filters {
+    display: flex;
+    flex-wrap: wrap; /* NEW: This stops the overflow by allowing items to stack */
+    justify-content: center;
+    gap: 8px; /* Slightly reduced gap to save space */
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.leaderboard-filters select {
+    flex: 1 1 auto; /* NEW: Allows dropdowns to shrink and grow cleanly */
+    max-width: 100%; /* NEW: Ensures no single dropdown breaks the bounds */
+    padding: 6px 8px; /* Slightly reduced padding */
+    border-radius: 10px;
+    border: 2px solid black;
+    font-family: "Comic Relief", system-ui;
+    font-size: 13px; /* Slightly smaller font to help them fit on one line */
+    cursor: pointer;
+    background-color: white;
+    color: #333;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.leaderboard-filters select:hover {
+    transform: translateY(-2px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+/* ===========================
+   SETUP MODAL (operation + time picker)
+=========================== */
+
+.name-input{
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 2px solid black;
+    font-family: "Comic Relief", system-ui;
+    font-size: 15px;
+    text-align: center;
+    background-color: #ffffffcc;
+    color: #333;
+}
+
+.name-input::placeholder{
+    color: #777;
+}
+
+.setup-section{
+    width: 100%;
+}
+
+.setup-label{
+    font-family: "Comic Relief", system-ui;
+    color: white;
+    font-size: 16px;
+    margin: 0 0 8px;
+    text-shadow: 1px 1px black;
+}
+
+.setup-options{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.setup-btn{
+    border: 2px solid black;
+    border-radius: 14px;
+    background-color: #ffffffcc;
+    color: #333;
+    font-family: "Comic Relief", system-ui;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.setup-btn:hover{
+    transform: translateY(-2px);
+}
+
+.setup-btn.selected{
+    background-color: #2ECC71;
+    color: white;
+}
+/* ===========================
+   RESPONSIVE BREAKPOINTS
+=========================== */
+
+/* Tablets and small laptops */
+@media (max-width: 600px){
+    .card{
+        padding: 20px 16px;
+        min-height: 0;
+    }
+
+    .equation-holder{
+        height: auto;
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .equation-holder h3{
+        font-size: 36px;
+    }
+
+    .equation-holder input{
+        width: 56px;
+        height: 56px;
+        font-size: 32px;
+    }
+
+    .choices-container-top button,
+    .choices-container-bottom button{
+        height: 60px;
+        font-size: 15px;
+    }
+
+    .card h2{
+        font-size: 26px;
+    }
+
+    .operator-select-holder{
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .game-info{
+        font-size: 16px;
+    }
+
+    .action-buttons button{
+        height: 48px;
+        font-size: 13px;
+        padding: 0 4px;
+    }
+}
+
+/* Small phones */
+@media (max-width: 380px){
+    .container{
+        padding: 10px;
+    }
+
+    .equation-holder h3{
+        font-size: 28px;
+    }
+
+    .equation-holder input{
+        width: 46px;
+        height: 46px;
+        font-size: 26px;
+    }
+
+    .choices-container-top,
+    .choices-container-bottom{
+        gap: 8px;
+    }
+
+    .choices-container-top button,
+    .choices-container-bottom button{
+        height: 52px;
+        font-size: 13px;
+    }
+
+    .modal-emoji{
+        font-size: 42px;
+    }
+
+    .modal-title{
+        font-size: 24px;
+    }
+
+    .action-buttons button{
+        font-size: 11px;
+    }
+}
+
+/* ===========================
+   CONFIRMATION MODAL BUTTONS
+=========================== */
+.confirm-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.confirm-buttons .modal-btn {
+    flex: 1; /* Makes both buttons take up equal half-width */
+}
+
+.modal-btn.danger-btn {
+    background-color: #E21B3C; /* Red for warning/deletion */
+}
+
+.modal-btn.danger-btn:hover {
+    background-color: #C0392B;
+}
+
+.modal-btn.cancel-btn {
+    background-color: #95A5A6; /* Neutral grey for cancel */
+}
+
+.modal-btn.cancel-btn:hover {
+    background-color: #7F8C8D;
+}
+
+#confirmClearModalOverlay {
+    z-index: 200; 
+}
